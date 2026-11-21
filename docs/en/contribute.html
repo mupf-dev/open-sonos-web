@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute · OSW</title>
+<meta name="description" content="Report bugs, add a language, improve the code – plus license and how to report a vulnerability.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSW">
+<meta property="og:title" content="Contribute · OSW">
+<meta property="og:description" content="Report bugs, add a language, improve the code – plus license and how to report a vulnerability.">
+<meta property="og:image" content="https://mupf-dev.github.io/open-sonos-web/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/contribute.html">
+<link rel="alternate" hreflang="de" href="../mitmachen.html">
+<link rel="alternate" hreflang="en" href="../en/contribute.html">
+<link rel="alternate" hreflang="x-default" href="../mitmachen.html">
+<link rel="stylesheet" href="../assets/style.css?v=1e3f1e6169">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="OSW (Open Sonos Web) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><span class="brand-text"><span class="brand-name">OSW</span><span class="brand-sub">Open Sonos Web</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/interface.html">Interface</a></li><li><a href="../en/quick-start.html">Quick start</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/fine-print.html">Good to know</a></li><li><a href="../en/contribute.html" aria-current="page">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../mitmachen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Open Sonos Web</p><h1>Contribute</h1><p class="lead">Report bugs, add a language, improve the code – plus license and how to report a vulnerability.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#contribute">Contribute</a></li><li><a href="#language">Add a language</a></li><li><a href="#license">License</a></li><li><a href="#security">Report a vulnerability</a></li></ol></nav><div class="content"><article class="doc"><h2 id="contribute">Contribute<a class="anchor" href="#contribute" aria-label="Link to this section">#</a></h2>
+<p>Please file bugs and suggestions as issues in the <a href="https://github.com/mupf-dev/open-sonos-web" rel="noopener">repository</a>. Pull requests are welcome – OSW has no build step: a Python server (<code>app/</code>) and an interface in plain HTML, CSS and JavaScript (<code>static/</code>). Demo mode (<code>./run.sh --demo</code>) lets you work without speakers.</p>
+<h2 id="language">Add a language<a class="anchor" href="#language" aria-label="Link to this section">#</a></h2>
+<p>The interface is fully translatable; every language is a single JSON file under <code>static/i18n/</code>. How it works and what to watch out for (placeholders, plurals, finding missing keys) is described under <a href="docs/translating.html">Translating</a>. Pull requests with new languages are very welcome.</p>
+<h2 id="license">License<a class="anchor" href="#license" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>OSW</strong> (server and interface) is released under the <a href="https://github.com/mupf-dev/open-sonos-web/blob/main/LICENSE" rel="noopener">MIT License</a>.</li><li>The <strong>texts of this website</strong> are licensed under CC BY 4.0, its generator (folder <code>website/</code> in the repository) under AGPL-3.0-or-later.</li><li>Libraries used include <a href="https://github.com/SoCo/SoCo" rel="noopener">SoCo</a> and <a href="https://fastapi.tiangolo.com" rel="noopener">FastAPI</a>.</li></ul>
+<h2 id="security">Report a vulnerability<a class="anchor" href="#security" aria-label="Link to this section">#</a></h2>
+<p>Please do not open a public issue; use the repository's private reporting instead (<em>Security › Report a vulnerability</em>). Keep in mind: OSW is meant for your home network and deliberately has no login – see <a href="fine-print.html#local">Good to know</a>.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><p><strong>OSW</strong> (Open Sonos Web) – A clean, open-source web interface for Sonos speakers – local, no cloud, no account. </p></div>
+    <p>Software under the MIT License, website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Independent project, not affiliated with Sonos, Inc.; Sonos is a trademark of Sonos, Inc. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/open-sonos-web" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

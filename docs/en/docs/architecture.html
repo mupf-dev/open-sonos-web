@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture and REST API · OSW</title>
+<meta name="description" content="How OSW is built – a FastAPI and SoCo server, an interface without a build step, a REST API with built-in docs, local data.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSW">
+<meta property="og:title" content="Architecture and REST API · OSW">
+<meta property="og:description" content="How OSW is built – a FastAPI and SoCo server, an interface without a build step, a REST API with built-in docs, local data.">
+<meta property="og:image" content="https://mupf-dev.github.io/open-sonos-web/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/architecture.html">
+<link rel="alternate" hreflang="de" href="../../doku/aufbau.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/architecture.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/aufbau.html">
+<link rel="stylesheet" href="../../assets/style.css?v=1e3f1e6169">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="OSW (Open Sonos Web) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><span class="brand-text"><span class="brand-name">OSW</span><span class="brand-sub">Open Sonos Web</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/interface.html">Interface</a></li><li><a href="../../en/quick-start.html">Quick start</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/fine-print.html">Good to know</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/aufbau.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Architecture and REST API</span></li></ol></nav><p class="eyebrow">Architecture and contributing</p><h1>Architecture and REST API</h1><p class="lead">How OSW is built – a FastAPI and SoCo server, an interface without a build step, a REST API with built-in docs, local data.</p><p class="meta">Adapted from: README</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#overview">Overview</a></li><li><a href="#building-blocks">Building blocks</a></li><li><a href="#rest-api">REST API</a></li><li><a href="#music-services">Music services</a></li><li><a href="#stage-view-and-external-services">Stage view and external services</a></li><li><a href="#demo-mode">Demo mode</a></li></ol></nav><div class="content"><article class="doc"><h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>OSW consists of two parts that ship together:</p>
+<ul><li>a <strong>Python server</strong> (FastAPI) that controls the speakers via UPnP using the <a href="https://github.com/SoCo/SoCo" rel="noopener">SoCo</a> library and offers a REST API,</li><li>an <strong>interface</strong> in plain HTML, CSS and JavaScript – no framework, no build step.</li></ul>
+<p>The speakers are addressed directly on the local network; there is no connection to the Sonos cloud and no account.</p>
+<h2 id="building-blocks">Building blocks<a class="anchor" href="#building-blocks" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Path</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>app/main.py</code></td><td>REST API (FastAPI), docs at <code>/api/docs</code></td></tr><tr><td><code>app/sonos_service.py</code></td><td>speaker control via SoCo</td></tr><tr><td><code>app/music_services.py</code></td><td>music services (Spotify and others) via the Sonos SMAPI</td></tr><tr><td><code>app/media_info.py</code></td><td>lyrics, artist info and music videos</td></tr><tr><td><code>app/demo_service.py</code></td><td>simulated system for demo mode</td></tr><tr><td><code>static/</code></td><td>user interface (HTML/CSS/JS)</td></tr><tr><td><code>static/i18n/</code></td><td>translations, one JSON file per language</td></tr><tr><td><code>data/</code></td><td>local settings, music service tokens, cover cache (created automatically, not in the repository)</td></tr><tr><td><code>website/</code></td><td>sources of this website; the built site lives in <code>docs/</code></td></tr></tbody></table></div>
+<h2 id="rest-api">REST API<a class="anchor" href="#rest-api" aria-label="Link to this section">#</a></h2>
+<p>Everything the interface does goes through the server's REST API. Its interactive documentation is available on the running server at <code>http://localhost:8080/api/docs</code>. The server returns errors as codes that the interface translates (keys <code>err.*</code>, see <a href="translating.html">Translating</a>).</p>
+<h2 id="music-services">Music services<a class="anchor" href="#music-services" aria-label="Link to this section">#</a></h2>
+<p>To browse a service, OSW links itself to it once – like an additional Sonos controller – using the same interface Sonos speakers use to talk to music services (SMAPI). The token is stored in <code>data/music_tokens.json</code>. The speakers' own sign-in is not affected.</p>
+<h2 id="stage-view-and-external-services">Stage view and external services<a class="anchor" href="#stage-view-and-external-services" aria-label="Link to this section">#</a></h2>
+<p>For the stage view, <code>app/media_info.py</code> fetches time-synced lyrics from lrclib.net, artist info from wikipedia.org and a matching music video from YouTube (embedded via youtube-nocookie.com). Artist, title, album and duration are sent for this – only while the stage view is in use.</p>
+<h2 id="demo-mode">Demo mode<a class="anchor" href="#demo-mode" aria-label="Link to this section">#</a></h2>
+<p><code>./run.sh --demo</code> replaces the real speakers with a simulated system with four rooms, playlists, favorites and lyrics. It is handy for trying OSW out, for screenshots and for working on the interface without speakers.</p></article><nav class="pager" aria-label="More pages"><a rel="prev" href="translating.html"><span aria-hidden="true">←</span> Translating</a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><p><strong>OSW</strong> (Open Sonos Web) – A clean, open-source web interface for Sonos speakers – local, no cloud, no account. </p></div>
+    <p>Software under the MIT License, website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Independent project, not affiliated with Sonos, Inc.; Sonos is a trademark of Sonos, Inc. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/open-sonos-web" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

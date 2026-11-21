@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding your speakers · OSW</title>
+<meta name="description" content="How OSW finds the speakers on your home network, what helps when discovery comes up empty, and how it works under WSL2.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSW">
+<meta property="og:title" content="Finding your speakers · OSW">
+<meta property="og:description" content="How OSW finds the speakers on your home network, what helps when discovery comes up empty, and how it works under WSL2.">
+<meta property="og:image" content="https://mupf-dev.github.io/open-sonos-web/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/finding-speakers.html">
+<link rel="alternate" hreflang="de" href="../../doku/lautsprecher-finden.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/finding-speakers.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/lautsprecher-finden.html">
+<link rel="stylesheet" href="../../assets/style.css?v=1e3f1e6169">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="OSW (Open Sonos Web) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><span class="brand-text"><span class="brand-name">OSW</span><span class="brand-sub">Open Sonos Web</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/interface.html">Interface</a></li><li><a href="../../en/quick-start.html">Quick start</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/fine-print.html">Good to know</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/lautsprecher-finden.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Finding your speakers</span></li></ol></nav><p class="eyebrow">Setup and operation</p><h1>Finding your speakers</h1><p class="lead">How OSW finds the speakers on your home network, what helps when discovery comes up empty, and how it works under WSL2.</p><p class="meta">Adapted from: README</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#automatic-discovery">Automatic discovery</a></li><li><a href="#if-nothing-is-found">If nothing is found</a></li><li><a href="#windows-with-wsl2">Windows with WSL2</a></li><li><a href="#phones-and-tablets">Phones and tablets</a></li></ol></nav><div class="content"><article class="doc"><h2 id="automatic-discovery">Automatic discovery<a class="anchor" href="#automatic-discovery" aria-label="Link to this section">#</a></h2>
+<p>OSW discovers speakers via SSDP multicast. This only works when the server runs <strong>on the same network</strong> as the speakers. With Docker, the container must use the host network (<code>network_mode: host</code>, as in the included <code>docker-compose.yml</code>).</p>
+<h2 id="if-nothing-is-found">If nothing is found<a class="anchor" href="#if-nothing-is-found" aria-label="Link to this section">#</a></h2>
+<p>The interface then shows a connection dialog. There are three ways forward:</p>
+<ol><li><strong>Enter the IP address of one speaker.</strong> You find it in the Sonos app under <em>Settings › System › About my system</em>. One speaker is enough – all other rooms are found through it.</li><li>Start the <strong>network scan</strong> in the dialog.</li><li>Set an <strong>environment variable</strong> at startup, e.g. <code>SONOS_HOSTS=192.0.2.40</code>.</li></ol>
+<h2 id="windows-with-wsl2">Windows with WSL2<a class="anchor" href="#windows-with-wsl2" aria-label="Link to this section">#</a></h2>
+<p>In the default NAT mode, WSL2 does not see multicast traffic from your home network. Two solutions:</p>
+<ul><li><strong>Enter the IP address</strong> – unicast works in NAT mode too.</li><li>Enable <strong>mirrored networking</strong>: add the following to <code>%UserProfile%\.wslconfig</code> and restart WSL.</li></ul>
+<pre><span class="code-lang">ini</span><code class="lang-ini">[wsl2]
+networkingMode=mirrored</code></pre>
+<p>The repository's <code>windows/</code> folder contains PowerShell scripts that apply and revert this setting (with a backup).</p>
+<h2 id="phones-and-tablets">Phones and tablets<a class="anchor" href="#phones-and-tablets" aria-label="Link to this section">#</a></h2>
+<p>Mobile devices must be able to reach the server – so run it on a device on your home network, not only inside a WSL or container environment without network access. The easiest way is Docker on a Raspberry Pi or NAS (see <a href="installation.html">Installation</a>).</p></article><nav class="pager" aria-label="More pages"><a rel="prev" href="installation.html"><span aria-hidden="true">←</span> Installation</a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><p><strong>OSW</strong> (Open Sonos Web) – A clean, open-source web interface for Sonos speakers – local, no cloud, no account. </p></div>
+    <p>Software under the MIT License, website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Independent project, not affiliated with Sonos, Inc.; Sonos is a trademark of Sonos, Inc. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/open-sonos-web" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

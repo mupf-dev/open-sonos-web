@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translating · OSW</title>
+<meta name="description" content="Add a new language to OSW – one JSON file, rules for placeholders, plurals and lists, finding missing keys.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSW">
+<meta property="og:title" content="Translating · OSW">
+<meta property="og:description" content="Add a new language to OSW – one JSON file, rules for placeholders, plurals and lists, finding missing keys.">
+<meta property="og:image" content="https://mupf-dev.github.io/open-sonos-web/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/translating.html">
+<link rel="alternate" hreflang="de" href="../../doku/uebersetzen.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/translating.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/uebersetzen.html">
+<link rel="stylesheet" href="../../assets/style.css?v=1e3f1e6169">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="OSW (Open Sonos Web) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><span class="brand-text"><span class="brand-name">OSW</span><span class="brand-sub">Open Sonos Web</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/interface.html">Interface</a></li><li><a href="../../en/quick-start.html">Quick start</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/fine-print.html">Good to know</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/uebersetzen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Translating</span></li></ol></nav><p class="eyebrow">Architecture and contributing</p><h1>Translating</h1><p class="lead">Add a new language to OSW – one JSON file, rules for placeholders, plurals and lists, finding missing keys.</p><p class="meta">Adapted from: TRANSLATING.md</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#add-a-new-language">Add a new language</a></li><li><a href="#rules">Rules</a></li><li><a href="#checking-your-work">Checking your work</a></li><li><a href="#notes">Notes</a></li></ol></nav><div class="content"><article class="doc"><p>The interface is fully translatable. English is the primary language and the reference; every other language is a single JSON file.</p>
+<h2 id="add-a-new-language">Add a new language<a class="anchor" href="#add-a-new-language" aria-label="Link to this section">#</a></h2>
+<ol><li>Copy <code>static/i18n/en.json</code> to <code>static/i18n/&lt;code&gt;.json</code>, using the two-letter ISO 639-1 code – e.g. <code>fr.json</code>, <code>es.json</code>, <code>nl.json</code>.</li><li>Set the display name in <code>_meta</code>, written in the language itself, e.g. <code>"_meta": { "name": "Français" }</code>.</li><li>Translate the values. <strong>Do not change the keys.</strong></li><li>Reload the page. The new language shows up automatically under <em>Rooms › Language</em> – no code changes, no build step, no server restart.</li></ol>
+<p>The interface picks the browser language automatically if a matching file exists, otherwise English. The choice under <em>Rooms › Language</em> is stored per device.</p>
+<h2 id="rules">Rules<a class="anchor" href="#rules" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Placeholders</strong> in curly braces are filled in at runtime and must stay as they are: <code>"Volume {name}"</code> stays <code>"Volume {name}"</code> (you may move them within the sentence).</li><li><strong>Plurals</strong> are objects with the <code>Intl.PluralRules</code> categories for your language (<code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>); <code>other</code> is required, e.g. <code>{ "one": "{count} track", "other": "{count} tracks" }</code>.</li><li><strong>Lists</strong> such as <code>days.short</code> must keep their length and order (Sunday first).</li><li>A few values contain simple HTML (<code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;code&gt;</code>) – keep the tags.</li><li>Missing keys fall back to English, so a partial translation already works.</li></ul>
+<h2 id="checking-your-work">Checking your work<a class="anchor" href="#checking-your-work" aria-label="Link to this section">#</a></h2>
+<p>Open the browser console while using the interface in your language:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Expression</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><code>I18N.untranslated</code></td><td>keys still missing in your file (English was shown instead)</td></tr><tr><td><code>I18N.missing</code></td><td>keys that exist nowhere – please report these as a bug</td></tr></tbody></table></div>
+<p>Each missing key is also logged once to the console as you click through the interface.</p>
+<h2 id="notes">Notes<a class="anchor" href="#notes" aria-label="Link to this section">#</a></h2>
+<ul><li>Error messages from the server arrive as codes and are translated via the <code>err.*</code> keys.</li><li>Demo mode content (room names, playlists, lyrics) is sample data and stays in English.</li><li>Pull requests with new languages are welcome – see <a href="../contribute.html#language">Contribute</a>.</li></ul></article><nav class="pager" aria-label="More pages"><span></span><a rel="next" href="architecture.html">Architecture and REST API <span aria-hidden="true">→</span></a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><p><strong>OSW</strong> (Open Sonos Web) – A clean, open-source web interface for Sonos speakers – local, no cloud, no account. </p></div>
+    <p>Software under the MIT License, website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Independent project, not affiliated with Sonos, Inc.; Sonos is a trademark of Sonos, Inc. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/open-sonos-web" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

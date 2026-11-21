@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · OSW</title>
+<meta name="description" content="Get OSW running in two minutes – with Python or Docker, with real speakers or in demo mode.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSW">
+<meta property="og:title" content="Quick start · OSW">
+<meta property="og:description" content="Get OSW running in two minutes – with Python or Docker, with real speakers or in demo mode.">
+<meta property="og:image" content="https://mupf-dev.github.io/open-sonos-web/assets/img/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/quick-start.html">
+<link rel="alternate" hreflang="de" href="../schnellstart.html">
+<link rel="alternate" hreflang="en" href="../en/quick-start.html">
+<link rel="alternate" hreflang="x-default" href="../schnellstart.html">
+<link rel="stylesheet" href="../assets/style.css?v=1e3f1e6169">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="OSW (Open Sonos Web) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><span class="brand-text"><span class="brand-name">OSW</span><span class="brand-sub">Open Sonos Web</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/interface.html">Interface</a></li><li><a href="../en/quick-start.html" aria-current="page">Quick start</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/fine-print.html">Good to know</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../schnellstart.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Open Sonos Web</p><h1>Quick start</h1><p class="lead">Get OSW running in two minutes – with Python or Docker, with real speakers or in demo mode.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#download">1. Download</a></li><li><a href="#start">2. Start</a></li><li><a href="#open">3. Open</a></li><li><a href="#demo">Just looking: demo mode</a></li><li><a href="#mobile">From a phone or tablet</a></li><li><a href="#next">Next</a></li></ol></nav><div class="content"><article class="doc"><p>OSW runs wherever Python 3.10+ or Docker runs – ideally on a device on the <strong>same network</strong> as your speakers (Raspberry Pi, NAS, PC).</p>
+<h2 id="download">1. Download<a class="anchor" href="#download" aria-label="Link to this section">#</a></h2>
+<pre><span class="code-lang">sh</span><code class="lang-sh">git clone https://github.com/mupf-dev/open-sonos-web
+cd open-sonos-web</code></pre>
+<h2 id="start">2. Start<a class="anchor" href="#start" aria-label="Link to this section">#</a></h2>
+<p>With Python – on first start, <code>run.sh</code> creates its own virtual environment (<code>.venv</code>):</p>
+<pre><span class="code-lang">sh</span><code class="lang-sh">./run.sh              # http://localhost:8080
+./run.sh --port 9000  # different port</code></pre>
+<p>Or with Docker, e.g. on a Raspberry Pi or NAS:</p>
+<pre><span class="code-lang">sh</span><code class="lang-sh">docker compose up -d --build   # http://&lt;host&gt;:8080</code></pre>
+<h2 id="open">3. Open<a class="anchor" href="#open" aria-label="Link to this section">#</a></h2>
+<p>Open <code>http://localhost:8080</code> in your browser. OSW finds your speakers by itself. If it finds nothing, a dialog appears: enter the IP address of <strong>one</strong> speaker (Sonos app › Settings › System › About my system) – all other rooms are found through it. More under <a href="docs/finding-speakers.html">Finding your speakers</a>.</p>
+<h2 id="demo">Just looking: demo mode<a class="anchor" href="#demo" aria-label="Link to this section">#</a></h2>
+<pre><span class="code-lang">sh</span><code class="lang-sh">./run.sh --demo</code></pre>
+<p>Starts a simulated system with four rooms – no speakers needed. That is how the screenshots on this website were made.</p>
+<h2 id="mobile">From a phone or tablet<a class="anchor" href="#mobile" aria-label="Link to this section">#</a></h2>
+<p>To use the interface from a phone or tablet, run the server permanently on a device on your home network (e.g. via Docker). Do not expose it to the internet – see <a href="fine-print.html#local">Good to know</a>.</p>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="docs/installation.html">Installation in detail</a></li><li><a href="docs/finding-speakers.html">Finding your speakers, including WSL2</a></li><li><a href="docs/architecture.html">Architecture and REST API</a></li></ul></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" class="logo-bg"/><circle cx="16" cy="16" r="7" class="logo-cloud" stroke-width="3"/></svg><p><strong>OSW</strong> (Open Sonos Web) – A clean, open-source web interface for Sonos speakers – local, no cloud, no account. </p></div>
+    <p>Software under the MIT License, website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Independent project, not affiliated with Sonos, Inc.; Sonos is a trademark of Sonos, Inc. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/open-sonos-web" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

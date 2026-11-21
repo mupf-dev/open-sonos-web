@@ -5,7 +5,7 @@ It controls your speakers directly on the local network via UPnP (using the [SoC
 
 **Website & screenshots:** https://mupf-dev.github.io/open-sonos-web/
 
-![Now playing](docs/screenshots/now-light.jpg)
+![Now playing](website/static/img/now-light.webp)
 
 The interface is available in **English** and **German** and follows your browser language – adding another language is a single JSON file, see [Translating](#languages).
 
@@ -25,7 +25,7 @@ The interface is available in **English** and **German** and follows your browse
 
 Keyboard: Space = play/pause, ↑/↓ = volume, Shift + ←/→ = previous/next track.
 
-![Stage view with synced lyrics](docs/screenshots/stage-lyrics-dark.jpg)
+![Stage view with synced lyrics](website/static/img/stage-lyrics-dark.webp)
 
 ## Getting started
 
@@ -82,7 +82,8 @@ app/media_info.py      lyrics, artist info and music videos
 app/demo_service.py    simulated system for demo mode
 static/                user interface (HTML/CSS/JS, no build step)
 static/i18n/           translations, one JSON file per language
-docs/                  GitHub Pages website
+website/               sources of the GitHub Pages website (German + English, built with site-kit)
+docs/                  generated website, served by GitHub Pages (do not edit, run website/check-leaks.sh)
 data/                  local settings, service tokens and cover cache (created automatically, not in git)
 ```
 

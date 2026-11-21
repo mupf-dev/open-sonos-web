@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: 2026 site-kit contributors
+   SPDX-License-Identifier: AGPL-3.0-or-later
+   Akzent open-sonos-web: Graphit, monochrom wie die App-UI (Schwarz/Weiß); Links bleiben unterstrichen. Prüfen: python3 tools/contrast.py */
+:root {
+  --accent: #1f2328;
+  --accent-hover: #3a4048;
+  --on-accent: #ffffff;
+  --accent-text: #1f2328;
+  --accent-soft: #e4e7ea;
+  --accent-soft-fg: #101418;
+  --focus: #1f2328;
+  --h-accent: #eef1f4;
+  --h-accent-text: #ffffff;
+  --h-on-accent: #0a0c0f;
+  --h-soft: #262b31;
+  --h-soft-fg: #ffffff;
+  --h-glow: 238 241 244;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #eef1f4;
+    --accent-hover: #ffffff;
+    --on-accent: #0a0c0f;
+    --accent-text: #f5f7f9;
+    --accent-soft: #262b31;
+    --accent-soft-fg: #ffffff;
+    --focus: #eef1f4;
+  }
+}
