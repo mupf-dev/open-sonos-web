@@ -38,6 +38,7 @@ STAGE = "alpha"         # Zusatz in der Kopfzeile („BYOC · alpha“); leer = 
 SITE_URL = ""           # öffentliche Adresse; gesetzt -> Open-Graph-Angaben
 OG_IMAGE = ""           # Pfad relativ zu SITE_URL, z. B. "assets/img/ui/x.webp"
 BASE_PATH = "/"         # Pfad auf dem Server (nur für die 404-Seite mit <base>)
+PORTFOLIO_URL = "https://mupf-dev.github.io/"  # zentrale Übersicht (Standard: Rücklink in jeder Fußzeile); "" nur im Portfolio selbst
 NAV_BREAKPOINTS = (1180, 1060, 1000)  # Kopfzeile kompakt / enger / Menü-Schalter (px), je nach Länge der Navigation
 LANGS: dict = {}
 LOGO_SVG = ""
@@ -49,7 +50,7 @@ _REQUIRED = ("root", "site_name", "site_short", "langs", "logo_svg")
 
 def configure(**cfg) -> None:
     """Setzt die Angaben der Website. Pflicht: root, site_name, site_short, langs, logo_svg.
-    Optional: stage, site_url, og_image, base_path, nav_breakpoints."""
+    Optional: stage, site_url, og_image, base_path, nav_breakpoints, portfolio_url."""
     missing = [k for k in _REQUIRED if k not in cfg]
     if missing:
         raise SystemExit(f"FEHLER: configure() ohne {', '.join(missing)}")
@@ -387,6 +388,10 @@ def layout(*, lang: str, path: str, title: str, body: str, description: str, act
     canonical = "" if base else f'<link rel="canonical" href="{root}{path}">\n'
     base_tag = f'<base href="{base}">\n' if base else ""
     foot_links = " · ".join(f'<a href="{h if h.startswith("http") else lroot + h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>{lbl}</a>' for h, lbl in t["foot_links"])
+    if PORTFOLIO_URL:  # Standard: jede Projektseite führt zur zentralen Übersicht zurück (Sprache beibehalten)
+        purl = PORTFOLIO_URL + ("en/" if lang == "en" else "")
+        plbl = t.get("portfolio_label", "All projects" if lang == "en" else "Alle Projekte")
+        foot_links = f'<a class="portfolio-link" href="{purl}" rel="noopener">← {plbl}</a> · ' + foot_links
     if kind == "hero":
         inner = body
     else:

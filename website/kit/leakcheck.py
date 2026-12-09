@@ -60,7 +60,10 @@ IPV6_ALLOWED = re.compile(r"2001:db8", re.I)
 
 # Ausdrücklich erlaubte Fundstellen (bekannte False Positives); werden vor der Prüfung entfernt
 # (die Website ergänzt ihre öffentlichen Adressen, damit der Accountname sonst verboten bleibt)
-ALLOW_LINES: list[re.Pattern] = []
+ALLOW_LINES: list[re.Pattern] = [
+    # Rücklink zur zentralen Projektübersicht (Standard in jeder Fußzeile, siehe sitekit.PORTFOLIO_URL)
+    re.compile(r'https://mupf-dev\.github\.io/(en/)?(?=["\'])'),
+]
 
 
 # Pflichtangaben (§ 5 DDG) – ausschließlich auf Impressum und Datenschutzerklärung erlaubt
